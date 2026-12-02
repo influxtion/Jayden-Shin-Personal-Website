@@ -14,6 +14,9 @@ export function Footer() {
         <a href={meta.github} target="_blank" rel="noreferrer" className="hover:text-[color:var(--color-gold)]">
           github/influxtion
         </a>
+        <a href="https://se-webring.xyz/" className="hover:text-[color:var(--color-gold)]">
+          SE Webring
+        </a>
         <span className="ml-auto tnum text-[color:var(--color-hp-hi)]">{meta.year}</span>
       </div>
     </footer>
