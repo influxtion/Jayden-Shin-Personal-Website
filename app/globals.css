@@ -179,6 +179,47 @@ footer .external:hover, .project-links .external:hover { color: var(--ink); }
 .photo-controls button:hover { color: var(--accent); }
 .photo-controls .arrow { width: 16px; }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  header, .bio, .facts, .work, .photo-controls {
+    animation: intro-rise 420ms cubic-bezier(.2,.7,.25,1) backwards;
+  }
+  .bio { animation-delay: 60ms; }
+  .facts { animation-delay: 115ms; }
+  .work { animation-delay: 165ms; }
+  .photo-controls { animation-delay: 245ms; }
+
+  /* Use the original print order so changing photos never retriggers the entrance. */
+  .print:nth-child(-n+3) {
+    --tilt: 8deg;
+    --drift: 7%;
+    animation: print-flutter 540ms ease-out 60ms backwards;
+  }
+  .print:nth-child(2) {
+    --tilt: -8deg;
+    --drift: -7%;
+    animation-delay: 135ms;
+  }
+  .print:first-child {
+    --tilt: -5deg;
+    --drift: 4%;
+    animation-delay: 210ms;
+  }
+}
+
+@keyframes intro-rise {
+  from { opacity: 0; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Rotate and translate separately from the gallery's hover and depth transforms. */
+@keyframes print-flutter {
+  from { opacity: 0; translate: var(--drift) -12%; rotate: var(--tilt); }
+  22% { opacity: 1; }
+  48% { translate: calc(var(--drift) * -.18) -2%; rotate: calc(var(--tilt) * -.3); }
+  76% { translate: 0 1%; rotate: calc(var(--tilt) * .09); }
+  to { translate: 0 0; rotate: 0deg; }
+}
+
 .work { margin-top: 28px; }
 #leadership { scroll-margin-top: 32px; }
 .work h2 { margin-bottom: 11px; }
