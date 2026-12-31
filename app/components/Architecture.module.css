@@ -1,0 +1,139 @@
+/* Shared drawing and typography for the project diagrams. */
+.diagram {
+  --wire: #91887b;
+  --panel: #f4f1ea;
+  container-type: inline-size;
+  margin: 24px 0 0;
+  padding: 16px 0 21px;
+  border-block: 1px solid var(--rule);
+  color: var(--ink);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.diagram figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 19px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.diagram button {
+  font: 400 13px/1.5 var(--mono);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
+}
+
+.diagram button + button { margin-left: 16px; }
+.diagram button:is(:hover, [aria-pressed=true]) { color: var(--accent); }
+.diagram button[aria-pressed=true] { border-color: currentColor; }
+
+.diagram small, .bypass > span, .close > span {
+  display: block;
+  color: var(--muted);
+  font: 400 clamp(10.5px, 2.85cqw, 12px)/1.48 var(--mono);
+  letter-spacing: -.028em;
+}
+.diagram small { margin-top: 2px; }
+
+.diagram svg {
+  display: block;
+  width: 100%;
+  stroke: var(--wire);
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.diagram rect { stroke: none; fill: var(--body); }
+.diagram .leaf { fill: var(--accent); }
+.diagram .hot { stroke: var(--accent); stroke-width: 1.8; }
+.junction { height: 26px; }
+.down {
+  margin: auto;
+  width: 1px;
+  height: 19px;
+  background: var(--wire);
+  position: relative;
+}
+.down::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-bottom: 1px solid var(--wire);
+  border-right: 1px solid var(--wire);
+  transform: rotate(45deg);
+}
+
+.inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; }
+.inputs > div, .stage, .policy, .value, .output {
+  border: 1px solid #cfc9be;
+  padding: 8px 3px;
+}
+.stage, .output, .policy {
+  margin: auto;
+  width: max(68%, 233px);
+  max-width: 100%;
+}
+.stage, .value { background: var(--panel); }
+
+.compute {
+  border: 1px solid #cdc6ba;
+  padding: 12px 3.5%;
+}
+.label { font-weight: 600; }
+.budget strong {
+  color: var(--accent);
+  font: 400 13px/1.7 var(--mono);
+}
+.budget span {
+  display: block;
+  max-width: 44ch;
+  margin: 4px auto 10px;
+  font-size: 13px;
+  color: var(--body);
+  font-weight: 400;
+  text-wrap: balance;
+}
+.forest { max-width: 390px; margin: auto; }
+.policy { border: 0; padding: 4px 0 0; }
+.branches {
+  display: grid;
+  grid-template-columns: 30.5% 66.5%;
+  gap: 3%;
+  font-size: clamp(12.5px, 3.55cqw, 14px);
+}
+.bypass { display: flex; flex-direction: column; align-items: center; }
+.bypass::after, .bypass > span::after {
+  content: "";
+  display: block;
+  width: 1px;
+  background: var(--wire);
+}
+.bypass > span::after { margin: 9px auto; height: 85px; }
+.bypass > div { max-width: 10ch; text-wrap: balance; }
+.bypass::after { flex: 1; margin-top: 9px; }
+.close > span { color: var(--accent); }
+.rollout { padding: 10px 0 3px; }
+.network { max-width: 236px; margin: 8px auto 5px; }
+.network line { stroke: #b9b1a4; stroke-width: .7; }
+.network text { fill: var(--body); font: 13px var(--mono); stroke: none; }
+.output { border-color: var(--accent); color: var(--accent); }
+
+@container (max-width: 375px) {
+  .diagram figcaption { font-size: 15px; }
+  .diagram button { font-size: 12px; }
+  .diagram button + button { margin-left: 10px; }
+  .inputs, .stage, .output { font-size: 13px; }
+  .budget span { font-size: 12px; }
+  .network text { font-size: 14px; }
+}

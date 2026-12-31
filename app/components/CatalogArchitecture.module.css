@@ -1,0 +1,65 @@
+.pipeline figure + figure {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.index {
+  max-width: 154px;
+  margin: 10px auto 6px;
+}
+
+.pipeline .cell { fill: #b7aea0; }
+.pipeline .encoder {
+  max-width: 220px;
+  margin: 8px auto;
+  stroke: #b3aa9e;
+  stroke-width: .8;
+}
+.encoder text {
+  fill: var(--body);
+  stroke: none;
+  font: 12px var(--mono);
+}
+
+.recall { width: 88%; max-width: 240px; margin: 11px auto 0; }
+.recall > div { background: #e6e2da; height: 4px; }
+.recall span { display: block; height: 100%; background: var(--accent); }
+.recall small { color: var(--accent); margin-top: 5px; }
+
+.formula, .routes {
+  font: 400 clamp(10.5px, 2.65cqw, 12px)/1.45 var(--mono);
+  letter-spacing: -.03em;
+}
+.formula { margin: 8px auto 0; }
+.formula span { display: inline-block; }
+
+.insight {
+  color: var(--body);
+  margin: 12px auto 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  max-width: 48ch;
+  text-wrap: balance;
+}
+.report {
+  font: 400 clamp(11px, 2.85cqw, 12px)/1.5 var(--mono);
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule);
+}
+.routing {
+  height: 7px;
+  margin: 14px auto 5px;
+  background: var(--accent);
+}
+.routing div { height: 100%; background: #c1b9aa; }
+.routes { display: flex; justify-content: space-between; }
+.routes span:last-child { color: var(--accent); }
+@container (max-width: 350px) {
+  .pipeline figcaption { font-size: 14px; }
+  .pipeline button { font-size: 11px; }
+  .pipeline button + button { margin-left: 8px; }
+  .index { width: 92%; }
+}
