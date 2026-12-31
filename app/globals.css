@@ -225,32 +225,40 @@ footer .external:hover, .project-links .external:hover { color: var(--ink); }
   to { translate: 0 0; rotate: 0deg; }
 }
 
-.work { margin-top: 28px; }
-#leadership { scroll-margin-top: 32px; }
-.work h2 { margin-bottom: 18px; }
-.experience + .experience {
-  border-top: 1px solid var(--rule);
-  margin-top: 19px;
-  padding-top: 19px;
+.work, #projects { margin-top: 48px; scroll-margin-top: 32px; }
+.work h2, .projects-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 27px;
 }
-.experience-heading {
+.work h2::after, .projects-heading h2::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--rule);
+}
+.work h2 { margin-bottom: 24px; }
+.experience {
   display: grid;
-  grid-template-columns: 28% 1fr auto;
+  grid-template-columns: 28% 1fr;
+  grid-template-areas: "company role" "date description";
   align-items: baseline;
-  gap: 16px;
+  gap: 5px 4%;
 }
-.experience h3 { font: inherit; font-weight: 600; letter-spacing: inherit; }
-.date { color: var(--muted); font-size: 15px; }
-.experience p { max-width: 76ch; margin-top: 7px; font-size: 16px; text-wrap: pretty; }
+.experience + .experience { margin-top: 28px; }
+.experience h3 { grid-area: company; font: 600 18px/1.45 Inter, Arial, sans-serif; letter-spacing: -.025em; }
+.role { grid-area: role; color: var(--accent); font-weight: 500; }
+.date { grid-area: date; color: var(--muted); font: 13px/1.55 var(--mono); }
+.experience p { grid-area: description; font-size: 16px; text-wrap: pretty; }
 
 /* Projects */
 #projects {
-  margin-top: 35px;
-  scroll-margin-top: 32px;
   /* Keep the selector in place when switching to a shorter project near the footer. */
   min-height: min(560px, 100svh - 160px);
 }
-.projects-heading { margin-bottom: 25px; }
+.projects-heading { margin-bottom: 25px; gap: 18px; }
+.projects-heading h2 { flex: 1; }
 .projects-heading a { color: var(--accent); font-size: 16px; font-weight: 500; }
 .projects { display: grid; grid-template-columns: 34.5% 1fr; gap: 7%; }
 .project-list a { display: grid; grid-template-columns: 1fr 18px; gap: 1px 7px; padding: 19px 0; }
@@ -347,16 +355,24 @@ article p { text-wrap: pretty; }
   .facts p { text-wrap: pretty; }
   h1, h2, h3 { font-size: 22px; }
   .facts h2 { margin-bottom: 12px; }
-  .work { margin-top: 32px; }
-  .work h2 { margin-bottom: 16px; }
-  .experience-heading { grid-template-columns: 1fr auto; gap: 1px 10px; line-height: 1.45; }
-  .role { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
-  .date { grid-column: 2; grid-row: 1; font-size: 13px; }
-  .experience p { font-size: 15.5px; }
+  .work, #projects { margin-top: 38px; }
+  .work h2, .projects-heading h2 { font-size: 24px; gap: 12px; }
+  .work h2 { margin-bottom: 19px; }
+  .experience {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "company date" "role role" "description description";
+    gap: 2px 8px;
+  }
+  .experience + .experience { margin-top: 24px; }
+  .experience h3 { font-size: 17px; }
+  .role { font-size: 15px; }
+  .date { font-size: 12px; }
+  .experience p { margin-top: 5px; font-size: 15.5px; }
   footer { gap: 0 16px; padding-top: 14px; margin-top: 20px; font-size: 15px; }
   footer a:last-child { margin-left: 0; }
-  #projects { margin-top: 24px; scroll-margin-top: 12px; min-height: min(750px, 100svh - 145px); }
-  .projects-heading { margin-bottom: 6px; gap: 0 8px; flex-wrap: wrap; }
+  #projects { scroll-margin-top: 12px; min-height: min(750px, 100svh - 145px); }
+  .projects-heading { margin-bottom: 6px; gap: 0 12px; flex-wrap: wrap; }
+  .projects-heading h2 { flex: 1 0 max-content; }
   .projects-heading a { font-size: 14px; }
   .projects { display: block; }
   .project-list {
@@ -402,8 +418,9 @@ article p { text-wrap: pretty; }
   header nav a[href="#top"] { display: none; }
   .photo-controls span { display: none; }
   .intro { margin-top: 18px; }
-  .date { font-size: 12px; }
-  .experience-heading { column-gap: 6px; }
+  .date { font-size: 11.5px; }
+  .projects-heading h2 { font-size: 22px; }
+  .projects-heading h2::after { display: none; }
   .projects-heading a { font-size: 13px; }
   .project-title { display: block; }
 }

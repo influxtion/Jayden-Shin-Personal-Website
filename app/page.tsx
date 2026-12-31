@@ -5,11 +5,9 @@ import { jobs, leadership } from "@/lib/data";
 function Experience({ entries }: { entries: typeof jobs }) {
   return entries.map(entry => (
     <div className="experience" key={entry.company}>
-      <div className="experience-heading">
-        <h3>{entry.company}</h3>
-        <span className="role">{entry.role}</span>
-        <span className="date">{entry.dates}</span>
-      </div>
+      <h3>{entry.company}</h3>
+      <span className="role">{entry.role}</span>
+      <span className="date">{entry.dates}</span>
       <p>{entry.description}</p>
     </div>
   ));
