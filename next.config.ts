@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // Keep verification and canonical tags in the initial head for every crawler.
+  htmlLimitedBots: /.*/,
   images: { formats: ["image/webp"] },
   async redirects() {
     return [

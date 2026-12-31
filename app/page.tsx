@@ -1,6 +1,10 @@
 import Intro from "./components/Intro";
 import Projects from "./components/Projects";
 import { jobs, leadership } from "@/lib/data";
+import { siteUrl } from "@/lib/site";
+
+// The project picker changes a section of the same portfolio.
+export const metadata = { alternates: { canonical: siteUrl } };
 
 function Experience({ entries }: { entries: typeof jobs }) {
   return entries.map(entry => (
