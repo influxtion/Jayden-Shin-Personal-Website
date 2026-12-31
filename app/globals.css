@@ -46,6 +46,16 @@ h1, h2, h3, .name {
   letter-spacing: -.033em;
 }
 h1 { font-size: 26px; }
+h2 { position: relative; width: fit-content; }
+h2::after {
+  content: "";
+  position: absolute;
+  inset: 100% -.12em auto;
+  height: .38em;
+  background: var(--accent);
+  mask: url("/underline.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
 strong { font-weight: 600; color: var(--ink); }
 a, button, select, input { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
