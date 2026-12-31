@@ -39,9 +39,9 @@ export const projects = [
   {
     slug: "laplace",
     name: "Laplace",
-    summary: "battle ai · #150 worldwide",
+    summary: "hit top 150 human ladder",
     stack: "Python, Rust, PyTorch",
-    description: "i built a pokémon showdown bot that peaked at #150 worldwide (2,231 elo) in gen 9 random battles.",
+    description: "i built a pokémon showdown bot that hit top 150 human ladder (2,231 elo) in gen 9 random battles.",
     details: [
       "laplace infers likely opponent teams from battle clues and runs monte carlo tree search on each in parallel.",
       "when moves rank closely, a pytorch network estimates win probability from 368 battle features.",

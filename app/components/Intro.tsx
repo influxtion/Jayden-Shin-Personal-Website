@@ -46,7 +46,7 @@ export default function Intro() {
             onClick={() => { setHasInteracted(true); setSelected(1); setPreview(false); }}
           >united nations</button> in new york.
         </p>
-        <p>my bot <Link href="/?p=laplace#projects">laplace</Link> hit #150 worldwide on pokémon showdown.</p>
+        <p>my bot <Link href="/?p=laplace#projects">laplace</Link> hit top 150 human ladder on pokémon showdown.</p>
       </section>
       <div className="gallery" id="photos" role="group" aria-label="Photos of Jayden"
         data-intro={!hasInteracted}
