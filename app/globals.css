@@ -47,7 +47,7 @@ h1, h2, h3, .name {
 }
 h1 { font-size: 26px; }
 strong { font-weight: 600; color: var(--ink); }
-a, button, summary, select, input { cursor: pointer; }
+a, button, select, input { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 button, select {
   color: inherit;
@@ -58,8 +58,8 @@ button, select {
   padding: 0;
 }
 button { touch-action: manipulation; }
-a, button, summary { transition: color .16s; }
-a:hover, button:hover, summary:hover strong, .external:hover { color: var(--accent); }
+a, button { transition: color .16s; }
+a:hover, button:hover, .external:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 ::selection { background: #edd8c7; color: var(--ink); }
 .sr, .skip:not(:focus) {
@@ -71,8 +71,8 @@ a:hover, button:hover, summary:hover strong, .external:hover { color: var(--acce
   white-space: nowrap;
 }
 @media (hover: hover) and (pointer: fine) {
-  html, a, button, summary { cursor: url('/ball.svg') 12 12, auto; }
-  a:hover, button:hover, summary:hover { cursor: url('/ball.svg') 12 12, pointer; }
+  html, a, button { cursor: url('/ball.svg') 12 12, auto; }
+  a:hover, button:hover { cursor: url('/ball.svg') 12 12, pointer; }
 }
 
 header, header nav, footer, .external, .project-links,
@@ -180,29 +180,34 @@ footer .external:hover, .project-links .external:hover { color: var(--ink); }
 .photo-controls .arrow { width: 16px; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  header, .bio, .facts, .work, .photo-controls {
+  header, .bio, .facts, .work, [data-intro="true"] .photo-controls {
     animation: intro-rise 420ms cubic-bezier(.2,.7,.25,1) backwards;
   }
   .bio { animation-delay: 60ms; }
   .facts { animation-delay: 115ms; }
   .work { animation-delay: 165ms; }
-  .photo-controls { animation-delay: 245ms; }
+  [data-intro="true"] .photo-controls { animation-delay: 990ms; }
 
-  /* Use the original print order so changing photos never retriggers the entrance. */
-  .print:nth-child(-n+3) {
+  /* Deal all four prints from back to front. Any gallery interaction ends the intro. */
+  [data-intro="true"] .print {
+    --tilt: 4deg;
+    --drift: -3%;
+    animation: print-flutter 660ms ease-out 60ms backwards;
+  }
+  [data-intro="true"] .print:nth-child(3) {
     --tilt: 8deg;
     --drift: 7%;
-    animation: print-flutter 540ms ease-out 60ms backwards;
+    animation-delay: 370ms;
   }
-  .print:nth-child(2) {
+  [data-intro="true"] .print:nth-child(2) {
     --tilt: -8deg;
     --drift: -7%;
-    animation-delay: 135ms;
+    animation-delay: 680ms;
   }
-  .print:first-child {
+  [data-intro="true"] .print:first-child {
     --tilt: -5deg;
     --drift: 4%;
-    animation-delay: 210ms;
+    animation-delay: 990ms;
   }
 }
 
@@ -214,30 +219,29 @@ footer .external:hover, .project-links .external:hover { color: var(--ink); }
 /* Rotate and translate separately from the gallery's hover and depth transforms. */
 @keyframes print-flutter {
   from { opacity: 0; translate: var(--drift) -12%; rotate: var(--tilt); }
-  22% { opacity: 1; }
+  18% { opacity: 1; }
   48% { translate: calc(var(--drift) * -.18) -2%; rotate: calc(var(--tilt) * -.3); }
-  76% { translate: 0 1%; rotate: calc(var(--tilt) * .09); }
+  76% { opacity: 1; translate: 0 1%; rotate: calc(var(--tilt) * .09); }
   to { translate: 0 0; rotate: 0deg; }
 }
 
 .work { margin-top: 28px; }
 #leadership { scroll-margin-top: 32px; }
-.work h2 { margin-bottom: 11px; }
-details + details { border-top: 1px solid var(--rule); }
-summary {
-  display: grid;
-  grid-template-columns: 28% 1fr auto 16px;
-  align-items: center;
-  gap: 16px;
-  min-height: 61px;
-  list-style: none;
+.work h2 { margin-bottom: 18px; }
+.experience + .experience {
+  border-top: 1px solid var(--rule);
+  margin-top: 19px;
+  padding-top: 19px;
 }
-summary::-webkit-details-marker { display: none; }
-.date { margin-right: 12px; color: var(--muted); font-size: 15px; }
-.toggle, .toggle::before { width: 14px; height: 1.5px; background: var(--accent); }
-.toggle::before { display: block; content: ""; transform: rotate(90deg); transition: transform .18s; }
-details[open] .toggle::before { transform: none; }
-details p { max-width: 70ch; padding: 0 0 23px; font-size: 16px; line-height: 1.7; text-wrap: pretty; }
+.experience-heading {
+  display: grid;
+  grid-template-columns: 28% 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+}
+.experience h3 { font: inherit; font-weight: 600; letter-spacing: inherit; }
+.date { color: var(--muted); font-size: 15px; }
+.experience p { max-width: 76ch; margin-top: 7px; font-size: 16px; text-wrap: pretty; }
 
 /* Projects */
 #projects {
@@ -344,12 +348,11 @@ article p { text-wrap: pretty; }
   h1, h2, h3 { font-size: 22px; }
   .facts h2 { margin-bottom: 12px; }
   .work { margin-top: 32px; }
-  .work h2 { margin-bottom: 6px; }
-  summary { grid-template-columns: 1fr auto 14px; gap: 1px 10px; padding-block: 13px; min-height: 72px; line-height: 1.45; }
-  summary span:nth-child(2) { grid-column: 1 / -1; font-size: 15px; }
-  .date, .toggle { grid-row: 1; margin-right: 0; }
-  .date { grid-column: 2; font-size: 13px; }
-  .toggle { grid-column: 3; }
+  .work h2 { margin-bottom: 16px; }
+  .experience-heading { grid-template-columns: 1fr auto; gap: 1px 10px; line-height: 1.45; }
+  .role { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+  .date { grid-column: 2; grid-row: 1; font-size: 13px; }
+  .experience p { font-size: 15.5px; }
   footer { gap: 0 16px; padding-top: 14px; margin-top: 20px; font-size: 15px; }
   footer a:last-child { margin-left: 0; }
   #projects { margin-top: 24px; scroll-margin-top: 12px; min-height: min(750px, 100svh - 145px); }
@@ -400,7 +403,7 @@ article p { text-wrap: pretty; }
   .photo-controls span { display: none; }
   .intro { margin-top: 18px; }
   .date { font-size: 12px; }
-  summary { column-gap: 6px; }
+  .experience-heading { column-gap: 6px; }
   .projects-heading a { font-size: 13px; }
   .project-title { display: block; }
 }

@@ -12,12 +12,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default function Intro() {
   const [selected, setSelected] = useState(0);
   const [preview, setPreview] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const current = preview ? 1 : selected;
 
   function advance(step: number) {
+    setHasInteracted(true);
     setSelected((current + step + count) % count);
     setPreview(false);
+  }
+
+  function previewSpeech() {
+    setHasInteracted(true);
+    setPreview(true);
   }
 
   return (
@@ -32,16 +39,17 @@ export default function Intro() {
         <p>i spoke at the{" "}
           <button
             className="un-link" aria-controls="photos"
-            onPointerEnter={e => { if (e.pointerType === "mouse") setPreview(true); }}
+            onPointerEnter={e => { if (e.pointerType === "mouse") previewSpeech(); }}
             onPointerLeave={() => setPreview(false)}
-            onFocus={e => { if (e.currentTarget.matches(":focus-visible")) setPreview(true); }}
+            onFocus={e => { if (e.currentTarget.matches(":focus-visible")) previewSpeech(); }}
             onBlur={() => setPreview(false)}
-            onClick={() => { setSelected(1); setPreview(false); }}
+            onClick={() => { setHasInteracted(true); setSelected(1); setPreview(false); }}
           >united nations</button> in new york.
         </p>
         <p>my bot <Link href="/?p=laplace#projects">laplace</Link> hit #150 worldwide on pokémon showdown.</p>
       </section>
       <div className="gallery" id="photos" role="group" aria-label="Photos of Jayden"
+        data-intro={!hasInteracted}
         onKeyDown={e => {
           if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
             e.preventDefault();
@@ -69,7 +77,7 @@ export default function Intro() {
             <span className="print" key={photo.src} aria-hidden="true" data-depth={(i - current + count) % count}>
               <span className="photo">
                 <Image src={photo.src} alt="" fill sizes="(max-width: 650px) 120px, 164px"
-                  priority={i === 0} style={{ objectPosition: photo.position }} />
+                  priority={i === 0 || i === count - 1} style={{ objectPosition: photo.position }} />
               </span>
               {photo.caption && <span className="caption">{photo.caption}</span>}
             </span>
