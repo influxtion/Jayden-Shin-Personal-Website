@@ -20,7 +20,9 @@ export default function Projects({ selected }: { selected?: string }) {
           {projects.map(item => (
             <Link key={item.slug} href={`/?p=${item.slug}#projects`}
               aria-current={item.slug === project.slug ? "true" : undefined}>
-              <strong>{item.name}</strong>
+              <strong>{item.slug === "scaler"
+                ? <><span className="full-name">Progressive </span>Difficulty Scaler</>
+                : item.name}</strong>
               <span>{item.summary}</span>
               {item.slug === project.slug && <Arrow />}
             </Link>
@@ -49,6 +51,7 @@ export default function Projects({ selected }: { selected?: string }) {
           <div className="project-links">
             {project.links.map(([label, url]) => <OutLink key={url} href={url}>{label}</OutLink>)}
           </div>
+          <a className="back-to-projects" href="#projects"><Arrow angle={-90} /> Back to projects</a>
         </article>
       </div>
     </section>

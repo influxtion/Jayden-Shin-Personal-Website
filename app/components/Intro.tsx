@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { photos } from "@/lib/data";
 import { Arrow } from "./Links";
 
@@ -12,6 +12,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default function Intro() {
   const [selected, setSelected] = useState(0);
   const [preview, setPreview] = useState(false);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const current = preview ? 1 : selected;
 
   function advance(step: number) {
@@ -47,7 +48,23 @@ export default function Intro() {
             advance(e.key === "ArrowRight" ? 1 : -1);
           }
         }}>
-        <button className="stack" aria-label="Show next photo" onClick={() => advance(1)}>
+        <button className="stack" aria-label="Show next photo" onClick={() => advance(1)}
+          onTouchStart={event => {
+            const finger = event.touches[0];
+            swipe.current = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY } : null;
+          }}
+          onTouchCancel={() => { swipe.current = null; }}
+          onTouchEnd={event => {
+            const start = swipe.current;
+            swipe.current = null;
+            if (!start) return;
+            const finger = event.changedTouches[0];
+            const dx = finger.clientX - start.x;
+            const dy = finger.clientY - start.y;
+            if (Math.abs(dx) < 28 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+            event.preventDefault(); // Don't also trigger the tap handler after a swipe.
+            advance(dx < 0 ? 1 : -1);
+          }}>
           {photos.map((photo, i) => (
             <span className="print" key={photo.src} aria-hidden="true" data-depth={(i - current + count) % count}>
               <span className="photo">

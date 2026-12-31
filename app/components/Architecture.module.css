@@ -143,3 +143,20 @@
   .budget span { font-size: 12px; }
   .network text { font-size: 14px; }
 }
+
+@media (max-width: 740px) {
+  .diagram { padding-block: 9px 12px; }
+  .diagram figcaption { margin-bottom: 12px; gap: 0 8px; align-items: center; }
+  .diagram figcaption [role=group] { display: flex; gap: 6px; }
+  .diagram figcaption button {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 12px;
+    padding-inline: 4px;
+    margin: 0;
+  }
+  .diagram small, .bypass > span, .close > span { font-size: clamp(11px, 3.3cqw, 12px); }
+}
+@container (max-width: 315px) {
+  .diagram figcaption { flex-direction: column; align-items: flex-start; padding-top: 6px; }
+}

@@ -58,8 +58,9 @@
 .routes { display: flex; justify-content: space-between; }
 .routes span:last-child { color: var(--accent); }
 @container (max-width: 350px) {
-  .pipeline figcaption { font-size: 14px; }
-  .pipeline button { font-size: 11px; }
-  .pipeline button + button { margin-left: 8px; }
   .index { width: 92%; }
+}
+@media (max-width: 740px) {
+  .report { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; }
+  .formula, .routes { font-size: 11.5px; }
 }
