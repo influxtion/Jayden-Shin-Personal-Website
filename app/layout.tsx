@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { description, github, linkedin, portrait, siteName, siteUrl, structuredData } from "@/lib/site";
 import { Navigation, OutLink } from "./components/Links";
+import SmoothScroll from "./components/SmoothScroll";
 import "@fontsource/source-serif-4/latin-500.css";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,6 +36,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body id="top">
+        <SmoothScroll />
         <a className="skip" href="#main">Skip to content</a>
         <header>
           <a className="name" href="#top">Jayden Shin</a>
