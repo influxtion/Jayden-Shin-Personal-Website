@@ -236,9 +236,9 @@ footer .external:hover, .project-links .external:hover { color: var(--ink); }
 }
 .experience + .experience { margin-top: 23px; }
 .experience h3 { font: inherit; font-weight: 600; letter-spacing: -.025em; }
-.role { font-size: 16px; font-weight: 500; }
+.role { font-size: 16px; font-weight: 600; }
 .role::before { content: "/"; color: #aba49b; margin-right: 10px; font-weight: 400; }
-.date { color: var(--muted); font-size: 14px; }
+.date { margin-left: auto; color: var(--muted); font-size: 14px; }
 .date::before { content: "("; }
 .date::after { content: ")"; }
 .experience p {
