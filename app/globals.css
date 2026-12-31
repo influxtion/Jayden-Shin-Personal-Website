@@ -47,14 +47,22 @@ h1, h2, h3, .name {
 }
 h1 { font-size: 26px; }
 h2 { position: relative; width: fit-content; }
-h2::after {
-  content: "";
+.underline {
   position: absolute;
   inset: 100% -.12em auto;
+  width: calc(100% + .24em);
   height: .38em;
-  background: var(--accent);
+  color: var(--accent);
   mask: url("/underline.svg") center / 100% 100% no-repeat;
   pointer-events: none;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .underline path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 520ms cubic-bezier(.35, .05, .3, 1) 80ms;
+  }
+  .underline[data-drawn="true"] path { stroke-dashoffset: 0; }
 }
 strong { font-weight: 600; color: var(--ink); }
 a, button, select, input { cursor: pointer; }

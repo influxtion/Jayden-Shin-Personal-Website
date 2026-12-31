@@ -1,5 +1,6 @@
 import Intro from "./components/Intro";
 import Projects from "./components/Projects";
+import SectionHeading from "./components/SectionHeading";
 import { jobs, leadership } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 
@@ -26,11 +27,11 @@ export default async function Home({ searchParams }: {
       <h1 className="sr">About Jayden Shin</h1>
       <Intro />
       <section className="work" id="work">
-        <h2>where i’ve worked</h2>
+        <SectionHeading>where i’ve worked</SectionHeading>
         <Experience entries={jobs} />
       </section>
       <section className="work" id="leadership">
-        <h2>leadership</h2>
+        <SectionHeading>leadership</SectionHeading>
         <Experience entries={leadership} />
       </section>
       <Projects selected={p} />

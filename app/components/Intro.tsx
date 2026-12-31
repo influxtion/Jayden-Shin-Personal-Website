@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { photos } from "@/lib/data";
 import { Arrow } from "./Links";
+import SectionHeading from "./SectionHeading";
 
 const count = photos.length;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -35,7 +36,7 @@ export default function Intro() {
         <br />i’m into machine learning and game development.
       </p>
       <section className="facts" id="about">
-        <h2>a little about me</h2>
+        <SectionHeading>a little about me</SectionHeading>
         <p>i spoke at the{" "}
           <button
             className="un-link" aria-controls="photos"

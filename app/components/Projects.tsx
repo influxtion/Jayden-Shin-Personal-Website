@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/data";
 import { Arrow, OutLink } from "./Links";
+import SectionHeading from "./SectionHeading";
 import MobInspector from "./MobInspector";
 import LaplaceArchitecture from "./LaplaceArchitecture";
 import CatalogArchitecture from "./CatalogArchitecture";
@@ -12,7 +13,7 @@ export default function Projects({ selected }: { selected?: string }) {
   return (
     <section id="projects" aria-labelledby="projects-heading">
       <div className="projects-heading">
-        <h2 id="projects-heading">things i’ve built</h2>
+        <SectionHeading id="projects-heading">things i’ve built</SectionHeading>
         <OutLink href="https://github.com/influxtion?tab=repositories">All repositories</OutLink>
       </div>
       <div className="projects">
