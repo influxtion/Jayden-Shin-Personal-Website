@@ -7,8 +7,7 @@ import LaplaceArchitecture from "./LaplaceArchitecture";
 import CatalogArchitecture from "./CatalogArchitecture";
 
 export default function Projects({ selected }: { selected?: string }) {
-  const project = projects.find(item => item.slug === selected)
-    ?? projects.find(item => item.slug === "scaler")!;
+  const project = projects.find(item => item.slug === selected) ?? projects[0];
 
   return (
     <section id="projects" aria-labelledby="projects-heading">

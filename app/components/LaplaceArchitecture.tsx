@@ -77,7 +77,7 @@ function ValueNetwork() {
 export default function LaplaceArchitecture() {
   const [budget, setBudget] = useState(budgets[0]);
   return (
-    <figure className={styles.diagram}>
+    <figure className={`${styles.diagram} ${styles.laplace}`}>
       <figcaption>
         laplace architecture
         <span role="group" aria-label="Search budget">
@@ -89,13 +89,13 @@ export default function LaplaceArchitecture() {
         </span>
       </figcaption>
       <div className={styles.inputs}>
-        <div>live battle state<small>poke-env · turn log</small></div>
-        <div>opponent priors<small>gen 9 usage data</small></div>
+        <div>live turn log</div>
+        <div>gen 9 usage data</div>
       </div>
       <Junction />
       <div className={styles.stage}>
-        infer hidden sets
-        <small>revealed moves · speed · item locks</small>
+        sample opponent teams
+        <small>moves · speed · item locks</small>
       </div>
       <div className={styles.down} />
       <div className={styles.compute}>
@@ -103,13 +103,12 @@ export default function LaplaceArchitecture() {
         <div className={styles.budget} aria-live="polite" aria-atomic="true">
           <strong>{budget.teams} teams × {budget.ms} ms</strong>
           <span>{budget.teams === 16
-            ? "up to three opponents revealed and no moves seen from the active opponent. twice the teams, half the time per team."
-            : "one rust search per sampled team. up to four python workers share a budget of eight engine threads."}</span>
+            ? "≤ 3 opponents seen · active moves unknown"
+            : "up to 4 python workers · 8 rust threads"}</span>
         </div>
         <Forest teams={budget.teams} />
         <div className={styles.policy}>
-          pool action visits
-          <small>π(a) = meanᵢ [ Nᵢ(a) / Nᵢ ]</small>
+          average each move’s visit share
         </div>
       </div>
       <Junction split />
@@ -122,26 +121,19 @@ export default function LaplaceArchitecture() {
           <span>close call · gap ≤ 0.11</span>
           <div className={styles.rollout}>
             simulate one turn
-            <small>up to 3 actions × 2 replies<br />across up to 4 teams</small>
+            <small>up to 3 actions × 2 replies</small>
           </div>
           <div className={styles.down} />
           <div className={styles.value}>
             pytorch value network
             <ValueNetwork />
-            <small>relu → relu → sigmoid</small>
+            <small>rerank by win probability</small>
           </div>
-          <div className={styles.down} />
-          <div>rerank by win probability<small>weighted by reply visits<br />and outcome probabilities</small></div>
         </div>
       </div>
       <svg className={styles.junction} viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true">
         <path d="M61 0V8Q61 13 66 13H262Q267 13 267 8V0M200 13V28M196 24L200 28L204 24" />
       </svg>
-      <div className={styles.stage}>
-        filter ineffective actions
-        <small>no-op check · choice lock guard</small>
-      </div>
-      <div className={styles.down} />
       <div className={styles.output}>
         sample a legal move or switch
         <small>eligible scores ≥ 90% of the leader</small>
