@@ -48,7 +48,6 @@ export default function Intro() {
           >united nations</button> in new york.
         </p>
         <p>my bot <Link href="/?p=laplace#projects">laplace</Link> hit top 150 human ladder on pokémon showdown.</p>
-        <p>i got a 1580 on the sat.</p>
       </section>
       <div className="gallery" id="photos" role="group" aria-label="Photos of Jayden"
         data-intro={!hasInteracted}

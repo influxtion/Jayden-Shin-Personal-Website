@@ -48,6 +48,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <OutLink href={github}>GitHub</OutLink>
           <OutLink href={linkedin}>LinkedIn</OutLink>
           <OutLink href="https://se-webring.xyz/">SE Webring</OutLink>
+          <small>sat 1580</small>
         </footer>
         <script
           type="application/ld+json"

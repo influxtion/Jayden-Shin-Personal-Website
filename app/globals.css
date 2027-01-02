@@ -119,7 +119,13 @@ footer, .project-links {
   color: var(--accent);
 }
 footer { margin-top: 36px; border-top: 1px solid var(--rule); padding-top: 27px; }
-footer a:last-child { margin-left: auto; color: var(--muted); font-size: 15px; }
+footer a:last-of-type { margin-left: auto; color: var(--muted); font-size: 15px; }
+footer small {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font: 400 12px/1.5 var(--mono);
+}
 footer .external:hover, .project-links .external:hover { color: var(--ink); }
 
 /* The stack spans both paragraphs without changing their position as prints turn. */
@@ -377,7 +383,7 @@ article p { text-wrap: pretty; }
   .date { font-size: 13px; }
   .experience p { font-size: 15.5px; }
   footer { gap: 0 16px; padding-top: 14px; margin-top: 20px; font-size: 15px; }
-  footer a:last-child { margin-left: 0; }
+  footer a:last-of-type { margin-left: 0; }
   #projects { scroll-margin-top: 12px; min-height: min(750px, 100svh - 145px); }
   .projects-heading { margin-bottom: 6px; gap: 0 12px; flex-wrap: wrap; }
   .projects-heading a { font-size: 14px; }
